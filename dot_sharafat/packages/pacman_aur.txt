@@ -5,6 +5,9 @@ chaotic-keyring
 chaotic-mirrorlist
 claude-code
 cloudflare-warp-bin
+dynamips
+gns3-gui-2
+gns3-server-2
 kgamma
 mongodb-compass
 netbird
@@ -17,6 +20,8 @@ proton-authenticator-bin
 q4wine-git
 rclone-browser-qt6
 ttf-ms-fonts
+ubridge
 ventoy-bin
 visual-studio-code-bin
+vpcs
 yay
