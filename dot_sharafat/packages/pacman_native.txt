@@ -144,6 +144,7 @@ power-profiles-daemon
 proton-vpn-gtk-app
 putty
 python-graphviz
+python-pypdf
 python-truststore
 qbittorrent
 qemu-full
