@@ -1,5 +1,5 @@
-export PATH="/usr/bin:$PATH"
-export PATH="$HOME/.npm-global/bin:$PATH"
+# Private env vars (API keys, tokens)
+[[ -f ~/.secrets.zsh ]] && source ~/.secrets.zsh
 # ============================================================================
 # POWERLEVEL10K INSTANT PROMPT
 # ============================================================================
@@ -170,3 +170,6 @@ fi
 autoload bashcompinit
 bashcompinit
 source "/home/sharafat/.local/share/bash-completion/completions/appman"
+
+# GNS3 2.2.x compatibility with sentry-sdk 3.x (sitecustomize shim)
+export PYTHONPATH="$HOME/.local/lib/python3.14/site-packages${PYTHONPATH:+:$PYTHONPATH}"

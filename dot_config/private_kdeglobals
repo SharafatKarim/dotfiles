@@ -133,8 +133,7 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [General]
-ColorScheme=BreezeLight
-ColorSchemeHash=e848f04e962cfd2c75ca22df63bcc5e89e61604e
+ColorSchemeHash=9980f09638f2f885144ced7c6086ae56addf7c8c
 XftAntialias=true
 XftHintStyle=hintslight
 XftSubPixel=none

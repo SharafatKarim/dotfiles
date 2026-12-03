@@ -6,7 +6,6 @@
     "height": 15,
     "width": 30,
     "padding": {
-      "top": 1,
       "left": 1,
     },
   },
@@ -27,11 +26,11 @@
       "key": "│ ├ Kernel",
       "keyColor": "green",
     },
-    {
-      "type": "packages",
-      "key": "│ ├󰏖 Packages",
-      "keyColor": "green",
-    },
+    // {
+    //   "type": "packages",
+    //   "key": "│ ├󰏖 Packages",
+    //   "keyColor": "green",
+    // },
     {
       "type": "terminal",
       "key": "│ ├ Terminal",

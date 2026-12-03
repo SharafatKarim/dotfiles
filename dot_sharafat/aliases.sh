@@ -38,7 +38,7 @@ function cl() {
     echo -e "----------------- \n"
     chmod +x "${1%.*}"
     ./"${1%.*}"
-    rm "${1%.*}"
+    /bin/rm "${1%.*}"
   else
     echo -e "----------------- \n"
     echo -e "Compiler didn't create an executable file!\n"
@@ -143,6 +143,9 @@ alias umount-gdrive-sharafat="fusermount -u ~/mnt/drive-sharafat"
 alias mount-mega-sharafat="mkdir -p ~/mnt/mega-sharafat && rclone mount mega-sharafat: ~/mnt/mega-sharafat --daemon --vfs-cache-mode writes"
 alias umount-mega-sharafat="fusermount -u ~/mnt/mega-sharafat"
 
+## Temp
+alias newapi-tunnel='ssh -N -L 8080:127.0.0.1:8080 vps-platform'
+
 alias hermes-gw-start="hermes gateway start"
 alias hermes-gw-stop="hermes gateway stop"
 alias hermes-gw-restart="hermes gateway restart"
@@ -150,11 +153,3 @@ alias hermes-gw-status="hermes gateway status"
 alias hermes-gw-enable="systemctl --user enable hermes-gateway"
 alias hermes-gw-disable="systemctl --user disable hermes-gateway"
 alias hermes-gw-logs="journalctl --user -u hermes-gateway -f"
-
-alias gw-start="hermes gateway start"
-alias gw-stop="hermes gateway stop"
-alias gw-restart="hermes gateway restart"
-alias gw-status="hermes gateway status"
-alias gw-enable="systemctl --user enable hermes-gateway"
-alias gw-disable="systemctl --user disable hermes-gateway"
-alias gw-logs="journalctl --user -u hermes-gateway -f"
