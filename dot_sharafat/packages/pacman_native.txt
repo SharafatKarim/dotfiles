@@ -9,6 +9,7 @@ base
 base-devel
 bash-completion
 bat
+bind
 bitwarden
 blender
 bluedevil
@@ -86,6 +87,7 @@ kscreen
 ksshaskpass
 kwalletmanager
 kwallet-pam
+kwi
 kwrited
 less
 lib32-mesa
@@ -151,6 +153,7 @@ qemu-full
 quickjs-ng
 rclone
 readest
+rssguard
 rsync
 rtkit
 snap-pac
