@@ -1,6 +1,0 @@
-browser-use
-huggingface-hub
-kaggle
-md2typst
-pygount
-ruff
