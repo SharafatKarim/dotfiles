@@ -46,6 +46,7 @@ fzf
 gimp
 git
 github-cli
+google-cloud-cli
 graphviz
 grub
 grub-btrfs
