@@ -52,6 +52,10 @@ while true; do
         error_watch_counter=0
     fi
 
+    date +%s > "$SHARAFAT_DIR/cache/orch.heartbeat"
+    logrotate -s "$SHARAFAT_DIR/cache/logrotate.state" "$SHARAFAT_DIR/config/logrotate.conf" &>/dev/null &
+    bash "$SHARAFAT_DIR/modules/health.sh" &
+
     step="${CHECK_INTERVAL:-1}"
     sleep "${step}m"
 

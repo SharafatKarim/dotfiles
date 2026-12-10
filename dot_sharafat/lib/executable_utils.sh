@@ -16,10 +16,6 @@ log() {
     local formatted="[$(date +"%Y-%m-%d %T")] [$category] $message"
     echo "$formatted"
     echo "$formatted" >> "$LOG_FILE"
-    # ponytail: trim on size (256KB), not per line; keeps last 1000 lines
-    if [ "$(stat -c %s "$LOG_FILE" 2>/dev/null || echo 0)" -gt 262144 ]; then
-        tail -n 1000 "$LOG_FILE" > "$LOG_FILE.tmp" && mv "$LOG_FILE.tmp" "$LOG_FILE"
-    fi
 }
 
 check_internet() {
