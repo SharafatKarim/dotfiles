@@ -6,7 +6,7 @@ load_settings
 REPOS_CONFIG="$SHARAFAT_DIR/config/git_repos.txt"
 
 if [ "$ENABLE_GIT_PUSH" != "true" ]; then
-    log "GIT" "Git auto-push is disabled in settings.env"
+    log "GIT" "Git auto-push is disabled in .env"
     exit 0
 fi
 
@@ -50,9 +50,11 @@ while IFS= read -r line || [ -n "$line" ]; do
                     log "GIT" "Successfully pushed: $repo_path"
                 else
                     log "GIT" "ERROR: Failed to push: $repo_path"
+                    notify_fail "Git Push Failed" "$repo_path"
                 fi
             else
                 log "GIT" "ERROR: Failed to pull --rebase: $repo_path"
+                notify_fail "Git Pull Failed" "$repo_path"
             fi
         fi
     )

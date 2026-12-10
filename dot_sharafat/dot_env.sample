@@ -1,0 +1,19 @@
+ENABLE_GIT_PUSH=
+ENABLE_DRIVE_SYNC=
+ENABLE_BREAK_REMINDER=
+
+GIT_PUSH_INTERVAL=
+DRIVE_SYNC_INTERVAL=
+CHECK_INTERVAL=
+
+BREAK_INTERVAL_MINUTES=
+
+GITHUB_USERNAME=
+
+# Telegram failure alerts (optional): set both to enable
+TG_BOT_TOKEN=
+TG_CHAT_ID=
+
+# Error watch: failed user units + journal err, polled every ERRWATCH_INTERVAL (min)
+ERRWATCH_INTERVAL=
+ERRWATCH_WINDOW_MIN=

@@ -1,2 +1,4 @@
 README.md
 .gitignore
+.sharafat/.env
+.config/systemd/user/sharafat.service

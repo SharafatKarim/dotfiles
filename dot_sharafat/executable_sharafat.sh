@@ -6,6 +6,7 @@ source "$SHARAFAT_DIR/lib/utils.sh"
 load_settings
 git_push_counter=${GIT_PUSH_INTERVAL:-60}
 drive_sync_counter=${DRIVE_SYNC_INTERVAL:-60}
+error_watch_counter=${ERRWATCH_INTERVAL:-5}
 break_pid=""
 
 cleanup() {
@@ -46,9 +47,15 @@ while true; do
         drive_sync_counter=0
     fi
 
+    if [ "$error_watch_counter" -ge "${ERRWATCH_INTERVAL:-5}" ]; then
+        bash "$SHARAFAT_DIR/modules/error_watch.sh" &
+        error_watch_counter=0
+    fi
+
     step="${CHECK_INTERVAL:-1}"
     sleep "${step}m"
 
     git_push_counter=$((git_push_counter + step))
     drive_sync_counter=$((drive_sync_counter + step))
+    error_watch_counter=$((error_watch_counter + step))
 done

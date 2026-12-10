@@ -2,7 +2,7 @@
 
 SHARAFAT_DIR="$HOME/.sharafat"
 LOG_FILE="$SHARAFAT_DIR/automation.log"
-SETTINGS_FILE="$SHARAFAT_DIR/config/settings.env"
+SETTINGS_FILE="$SHARAFAT_DIR/.env"
 
 load_settings() {
     if [ -f "$SETTINGS_FILE" ]; then
@@ -16,6 +16,10 @@ log() {
     local formatted="[$(date +"%Y-%m-%d %T")] [$category] $message"
     echo "$formatted"
     echo "$formatted" >> "$LOG_FILE"
+    # ponytail: trim on size (256KB), not per line; keeps last 1000 lines
+    if [ "$(stat -c %s "$LOG_FILE" 2>/dev/null || echo 0)" -gt 262144 ]; then
+        tail -n 1000 "$LOG_FILE" > "$LOG_FILE.tmp" && mv "$LOG_FILE.tmp" "$LOG_FILE"
+    fi
 }
 
 check_internet() {
@@ -28,6 +32,16 @@ send_notification() {
     local urgency="${3:-normal}"
     if command -v notify-send &> /dev/null; then
         notify-send "$title" "$msg" --urgency="$urgency"
+    fi
+}
+
+notify_fail() {
+    local title="$1"
+    local msg="$2"
+    send_notification "$title" "$msg" "critical"
+    if [ -n "${TG_BOT_TOKEN:-}" ] && [ -n "${TG_CHAT_ID:-}" ]; then
+        curl -s -m 10 "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+            -d chat_id="$TG_CHAT_ID" --data-urlencode "text=[sharafat] $title: $msg" &>/dev/null
     fi
 }
 

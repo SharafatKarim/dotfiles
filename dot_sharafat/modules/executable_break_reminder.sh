@@ -4,7 +4,7 @@ source "$HOME/.sharafat/lib/utils.sh"
 load_settings
 
 if [ "$ENABLE_BREAK_REMINDER" != "true" ]; then
-    log "BREAK" "Break reminder is disabled in settings.env"
+    log "BREAK" "Break reminder is disabled in .env"
     exit 0
 fi
 

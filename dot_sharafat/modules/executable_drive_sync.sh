@@ -6,7 +6,7 @@ load_settings
 SYNC_CONFIG="$SHARAFAT_DIR/config/drive_sync.txt"
 
 if [ "$ENABLE_DRIVE_SYNC" != "true" ]; then
-    log "SYNC" "Drive sync is disabled in settings.env"
+    log "SYNC" "Drive sync is disabled in .env"
     exit 0
 fi
 
@@ -58,6 +58,7 @@ while IFS= read -r line || [ -n "$line" ]; do
         log "SYNC" "Successfully synced: $source_dir"
     else
         log "SYNC" "ERROR: Failed to sync: $source_dir"
+        notify_fail "Drive Sync Failed" "$source_dir"
     fi
 
 done < "$SYNC_CONFIG"
