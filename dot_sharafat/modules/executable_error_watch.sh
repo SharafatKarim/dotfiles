@@ -24,7 +24,7 @@ while IFS= read -r line; do
     grep -qxF "$key" "$STATE" && continue
     echo "$key" >> "$STATE"
     log "ERRWATCH" "$line"
-    notify_fail "Journal Error" "$line"
+    notify_journal "Journal Error" "$line"
 done < <(journalctl --user -p err -S "-${ERRWATCH_WINDOW_MIN:-10}min" --no-pager -o short 2>/dev/null | grep -v '^-- ' | grep -v 'kwin_wayland')
 
 tail -n 500 "$STATE" > "$STATE.tmp" && mv "$STATE.tmp" "$STATE"

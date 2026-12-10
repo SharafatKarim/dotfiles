@@ -35,14 +35,18 @@ send_notification() {
     fi
 }
 
+notify_tg() {
+    [ -n "${TG_BOT_TOKEN:-}" ] && [ -n "${TG_CHAT_ID:-}" ] || return 1
+    curl -sf -m 10 "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+        -d chat_id="$TG_CHAT_ID" --data-urlencode "text=[sharafat] $1" &>/dev/null
+}
+
 notify_fail() {
-    local title="$1"
-    local msg="$2"
-    send_notification "$title" "$msg" "critical"
-    if [ -n "${TG_BOT_TOKEN:-}" ] && [ -n "${TG_CHAT_ID:-}" ]; then
-        curl -s -m 10 "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
-            -d chat_id="$TG_CHAT_ID" --data-urlencode "text=[sharafat] $title: $msg" &>/dev/null
-    fi
+    notify_tg "$1: $2" || send_notification "$1" "$2" "critical"
+}
+
+notify_journal() {
+    notify_tg "$1: $2" || send_notification "$1" "$2" "critical"
 }
 
 backup_packages() {
