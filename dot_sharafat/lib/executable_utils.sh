@@ -18,6 +18,16 @@ log() {
     echo "$formatted" >> "$LOG_FILE"
 }
 
+on_battery() {
+    [ "${PAUSE_ON_BATTERY:-false}" = "true" ] || return 1
+    local f
+    for f in /sys/class/power_supply/*/type; do
+        [ "$(cat "$f" 2>/dev/null)" = "Mains" ] || continue
+        [ "$(cat "$(dirname "$f")/online" 2>/dev/null)" = "1" ] && return 1
+    done
+    return 0
+}
+
 check_internet() {
     ping -c 1 -W 2 8.8.8.8 &> /dev/null || ping -c 1 -W 2 1.1.1.1 &> /dev/null
 }

@@ -10,6 +10,11 @@ if [ "$ENABLE_GIT_PUSH" != "true" ]; then
     exit 0
 fi
 
+if on_battery; then
+    log "GIT" "Skipping: on battery (PAUSE_ON_BATTERY=true)"
+    exit 0
+fi
+
 if ! check_internet; then
     log "GIT" "Skipping git auto-push: No internet connection"
     exit 0

@@ -10,6 +10,11 @@ if [ "$ENABLE_DRIVE_SYNC" != "true" ]; then
     exit 0
 fi
 
+if on_battery; then
+    log "SYNC" "Skipping: on battery (PAUSE_ON_BATTERY=true)"
+    exit 0
+fi
+
 if ! check_internet; then
     log "SYNC" "Skipping drive sync: No internet connection"
     exit 0

@@ -17,3 +17,6 @@ TG_CHAT_ID=
 # Error watch: failed user units + journal err, polled every ERRWATCH_INTERVAL (min)
 ERRWATCH_INTERVAL=
 ERRWATCH_WINDOW_MIN=
+
+# Skip heavy sync (git push, drive sync) when on battery
+PAUSE_ON_BATTERY=
