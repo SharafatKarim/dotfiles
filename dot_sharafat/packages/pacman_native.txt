@@ -99,6 +99,7 @@ libvirt
 linux
 linux-firmware
 linux-headers
+logrotate
 lrzip
 lzop
 mesa
