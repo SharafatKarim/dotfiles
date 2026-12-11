@@ -10,6 +10,7 @@ gns3-gui-2
 gns3-server-2
 kgamma
 mongodb-compass
+nectarlink-bin
 netbird
 onlyoffice-bin
 pamac

@@ -50,6 +50,7 @@ google-cloud-cli
 graphviz
 grub
 grub-btrfs
+gst-plugin-pipewire
 gwenview
 handbrake
 haruna
@@ -196,6 +197,7 @@ winetricks
 wireless-regdb
 wireplumber
 wireshark-qt
+xclip
 xdg-desktop-portal-kde
 xdg-user-dirs
 yt-dlp
