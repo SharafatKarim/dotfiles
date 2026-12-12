@@ -197,6 +197,7 @@ winetricks
 wireless-regdb
 wireplumber
 wireshark-qt
+wl-clipboard
 xclip
 xdg-desktop-portal-kde
 xdg-user-dirs
