@@ -6,6 +6,8 @@ chaotic-mirrorlist
 claude-code
 cloudflare-warp-bin
 dynamips
+ente-auth-bin
+freebuff-desktop-bin
 gns3-gui-2
 gns3-server-2
 kgamma
@@ -17,7 +19,6 @@ pamac
 pandoc-bin
 plasma6-applets-eventcalendar
 pokemon-colorscripts-git
-proton-authenticator-bin
 q4wine-git
 rclone-browser-qt6
 ttf-ms-fonts
