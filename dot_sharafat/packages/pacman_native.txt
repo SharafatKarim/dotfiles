@@ -25,6 +25,7 @@ bun
 chafa
 chezmoi
 chromium
+cloudflared
 cmake
 copyparty
 discover
