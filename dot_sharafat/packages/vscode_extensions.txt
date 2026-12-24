@@ -18,7 +18,6 @@ devsense.phptools-vscode
 devsense.profiler-php-vscode
 divyanshuagrawal.competitive-programming-helper
 docker.docker
-dsznajder.es7-react-js-snippets
 eamodio.gitlens
 esbenp.prettier-vscode
 firefox-devtools.vscode-firefox-debug
